@@ -15,6 +15,8 @@ from pathlib import Path
 
 from esg_report import DayReading, ZoneReading
 
+from core.store import sql_name
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sustain_daily (
   date TEXT PRIMARY KEY, kwh REAL DEFAULT 0, water_m3 REAL DEFAULT 0,
@@ -40,7 +42,7 @@ def migrate(store) -> None:
 
 
 def _count(store, table: str) -> int:
-    row = store.db.execute(f"SELECT COUNT(*) AS n FROM {table}").fetchone()
+    row = store.db.execute(f"SELECT COUNT(*) AS n FROM {sql_name(table)}").fetchone()
     return row["n"] if row else 0
 
 
